@@ -22,6 +22,8 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:0 32px
 #player,.screen iframe{position:absolute;inset:0;width:100%;height:100%}
 #card{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#ddd 0 14.3%,#e6d400 0 28.6%,#00b9c4 0 42.9%,#12a63a 0 57.2%,#c02ac0 0 71.5%,#d41c1c 0 85.8%,#1d35c9 0)}
 #card p{margin:0;background:#111;padding:14px 28px;border-radius:12px;font:400 clamp(22px,2.6vw,38px)/1.1 'Lilita One',sans-serif;text-align:center;max-width:85%}
+#card.idle{background:#f9b50b url(idle.jpg) center/contain no-repeat;place-items:end center;padding-bottom:3%}
+#card.idle p{font-size:clamp(16px,1.5vw,24px);padding:8px 18px}
 #bars{height:12px;margin-top:14px;background:#573229;border-radius:9px;overflow:hidden}
 #bar{height:100%;width:0;background:#ffd21f}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
@@ -33,7 +35,10 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:0 32px
 #choices button:nth-child(1){background:#1541a8}#choices button:nth-child(2){background:#8a4b00}
 #choices button:nth-child(3){background:#0b6b2e}#choices button:nth-child(4){background:#6a1b86}
 #choices .no{opacity:.3}#choices button.yes{background:#ffd21f;color:#2b1712}
-#ask{font:400 clamp(24px,2.6vw,38px)/1.1 'Lilita One',sans-serif;margin:0 0 18px}
+#ask{font:400 clamp(24px,2.6vw,38px)/1.1 'Lilita One',sans-serif;margin:0}
+.q{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#ask{flex:1}#toggle{flex:none;background:#fff;color:#2b1712}
+.solo .q{flex-direction:column;align-items:flex-start;gap:24px}.solo #ask{font-size:clamp(34px,4.6vw,72px)}
 #msg{min-height:1.4em;margin:12px 0 0}
 footer{background:#2b1712;padding:14px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .team{display:flex;align-items:center;gap:8px}
@@ -42,20 +47,20 @@ footer{background:#2b1712;padding:14px 32px;display:grid;grid-template-columns:r
 .team button{padding:0;width:44px;min-height:44px;background:#573229;color:#fff;font-size:22px}
 @media(max-width:800px){main{grid-template-columns:1fr;padding:0 16px 16px}header{padding:14px 16px}footer{grid-template-columns:1fr 1fr;padding:12px 16px}}
 @media(max-height:560px) and (orientation:landscape){
-body{min-height:100dvh;font-size:15px}header{padding:6px 16px}h1{font-size:22px}#count{font-size:15px}
+body{min-height:100dvh;font-size:15px}header{padding:3px 16px}h1{font-size:22px}#count{font-size:15px}
 main{grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 6px}
 .tv{border-radius:16px;padding:8px}.screen{border-radius:10px;aspect-ratio:auto;height:max(110px,calc(100dvh - 210px))}#bars{height:6px;margin-top:6px}
-#card p{font-size:20px;padding:8px 16px}
+#card p{font-size:20px;padding:8px 16px}#card.idle{background-size:cover;padding-bottom:4px}#card.idle p{font-size:14px;padding:3px 12px}
 .ctl{gap:6px;margin-top:8px;flex-wrap:nowrap}.ctl button{padding:4px 6px;min-height:44px;font-size:13px;line-height:1.1;flex:1;border-radius:10px}
-#ask{font-size:20px;margin:0 0 6px}#choices{gap:6px}#choices button{min-height:44px;font-size:17px;padding:4px 14px;border-radius:10px}#choices b{font-size:20px}#msg{margin:4px 0 0;font-size:14px}
+#ask{font-size:20px}.q{margin-bottom:6px;gap:8px}.solo .q{gap:12px}.solo #ask{font-size:38px}#toggle{min-height:44px;font-size:13px;padding:4px 12px;border-radius:10px}#choices{gap:5px}#choices button{min-height:44px;font-size:17px;padding:4px 14px;border-radius:10px}#choices b{font-size:20px}#msg{margin:4px 0 0;font-size:14px}
 footer{grid-template-columns:repeat(4,1fr);padding:5px 16px;gap:10px}.team{gap:4px}.team input{font-size:16px}.team output{font-size:22px}.team button{width:44px;flex:none}
 }
 </style></head><body>
 <header><h1>Hulaan ang Commercial!</h1><span id="count"></span></header>
 <main>
-<section><div class="tv"><div class="screen"><div id="player"></div><div id="card"><p id="cardtext">Pakinggan…</p></div></div><div id="bars"><div id="bar"></div></div></div>
+<section><div class="tv"><div class="screen"><div id="player"></div><div id="card" class="idle"><p id="cardtext">Pakinggan…</p></div></div><div id="bars"><div id="bar"></div></div></div>
 <div class="ctl"><button id="play">Play sound</button><button id="more">Play longer</button><button id="reveal">Reveal answer</button><button id="next">Next</button><button id="full">Full screen</button><button id="reset">New game</button></div></section>
-<section><p id="ask">Anong commercial ito?</p><div id="choices"></div><p id="msg" role="status"></p></section>
+<section><div class="q"><p id="ask">Anong commercial ito?</p><button id="toggle">Hide choices</button></div><div id="choices"></div><p id="msg" role="status"></p></section>
 </main>
 <footer id="teams"></footer>
 <script src="clips.js"></script>
@@ -65,6 +70,7 @@ const $=i=>document.getElementById(i),KEY='pinoy-quiz-1',FIRST=10,LONGER=20;
 const fresh=()=>({i:0,done:false,teams:[1,2,3,4].map(n=>({n:'Team '+n,s:0}))});
 let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!st||!st.teams||!(st.i<CLIPS.length))st=fresh();
+const say=(t,idle)=>{$('cardtext').textContent=t;$('card').classList.toggle('idle',!!idle)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 let player,ready=false,stopAt=0,from=0,armed=false;
 // Fixed order per question, so a reload never moves the answers.
@@ -73,11 +79,13 @@ function teams(){
   $('teams').innerHTML=st.teams.map((t,k)=>`<div class="team"><input id="t${k}" aria-label="Team ${k+1} name" maxlength="18"><button data-k="${k}" data-d="-1" aria-label="Take a point">−</button><output>${t.s}</output><button data-k="${k}" data-d="1" aria-label="Give a point">+</button></div>`).join('');
   st.teams.forEach((t,k)=>$('t'+k).value=t.n);
 }
+function choices(){$('choices').hidden=!!st.hide;$('choices').parentElement.classList.toggle('solo',!!st.hide);$('toggle').textContent=st.hide?'Show choices':'Hide choices'}
 function draw(){
   const c=CLIPS[st.i];
   $('count').textContent=`${st.i+1} of ${CLIPS.length}`;
   $('choices').innerHTML=options().map((o,k)=>`<button data-o="${o}" class="${st.done?(o===c.brand?'yes':'no'):''}"><b>${'ABCD'[k]}</b>${o}</button>`).join('');
-  $('card').hidden=st.done;$('cardtext').textContent='Pindutin ang Play sound';
+  choices();
+  $('card').hidden=st.done;say('Pindutin ang Play sound',1);
   $('ask').textContent=st.done?`${c.brand}!`:'Anong commercial ito?';
   $('msg').textContent=st.done?c.note:'';
   $('reveal').disabled=st.done;$('next').textContent=st.i===CLIPS.length-1?'Final score':'Next';
@@ -86,7 +94,7 @@ function draw(){
 function play(sec){
   if(!ready){$('msg').textContent='Loading the player. Check the internet if this stays.';return}
   const c=CLIPS[st.i];from=c.start;stopAt=from+sec;armed=true;$('msg').textContent='';
-  $('cardtext').textContent='Loading…';player.loadVideoById({videoId:c.id,startSeconds:from});
+  say('Loading…');player.loadVideoById({videoId:c.id,startSeconds:from});
 }
 function reveal(){st.done=true;save();draw();stopAt=0;armed=false;if(ready)player.loadVideoById({videoId:CLIPS[st.i].id,startSeconds:0})}
 function next(){
@@ -94,20 +102,21 @@ function next(){
   if(st.i<CLIPS.length-1){st.i++;st.done=false;save();draw();return}
   const top=Math.max(...st.teams.map(t=>t.s));
   $('card').hidden=false;$('ask').textContent='Panalo!';
-  $('cardtext').textContent=st.teams.filter(t=>t.s===top).map(t=>t.n).join(' at ')+` (${top})`;
+  say(st.teams.filter(t=>t.s===top).map(t=>t.n).join(' at ')+` (${top})`);
 }
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:CLIPS[st.i].id,playerVars:{controls:0,rel:0,playsinline:1,disablekb:1},events:{
   onReady:()=>{ready=true;window.quizPlayer=player},
-  onStateChange:e=>{if(armed&&e.data===1)$('cardtext').textContent='Pakinggan…'},
-  onError:e=>{armed=false;$('cardtext').textContent='Hindi available';$('msg').textContent=`This clip will not play (YouTube code ${e.data}). Press Next to skip it.`}}})};
+  onStateChange:e=>{if(armed&&e.data===1)say('Pakinggan…')},
+  onError:e=>{armed=false;say('Hindi available',1);$('msg').textContent=`This clip will not play (YouTube code ${e.data}). Press Next to skip it.`}}})};
 setInterval(()=>{if(!armed||!stopAt||player.getPlayerState()!==1)return;
   const t=player.getCurrentTime();$('bar').style.width=Math.min(100,(t-from)/(stopAt-from)*100)+'%';
-  if(t>=stopAt){player.pauseVideo();armed=false;$('cardtext').textContent='Ano ang sagot?'}},100);
+  if(t>=stopAt){player.pauseVideo();armed=false;say('Ano ang sagot?',1)}},100);
 $('play').onclick=()=>{if(st.done){st.done=false;draw()}play(CLIPS[st.i].first||FIRST)};
 $('more').onclick=()=>{if(st.done){st.done=false;draw()}play(LONGER)};
+$('toggle').onclick=()=>{st.hide=!st.hide;save();choices()};
 $('reveal').onclick=reveal;$('next').onclick=next;
 let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>4000){sure=Date.now();e.target.textContent='Tap again to clear scores';setTimeout(()=>e.target.textContent='New game',4000);return}
-  sure=0;e.target.textContent='New game';if(ready)player.stopVideo();armed=false;st=fresh();save();teams();draw()};
+  sure=0;e.target.textContent='New game';if(ready)player.stopVideo();armed=false;st={...fresh(),hide:st.hide};save();teams();draw()};
 $('teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=st.teams[b.dataset.k];t.s=Math.max(0,t.s+ +b.dataset.d);save();teams()};
 $('teams').oninput=e=>{st.teams[e.target.id.slice(1)].n=e.target.value;save()};
 const wake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
