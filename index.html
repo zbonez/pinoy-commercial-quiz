@@ -12,11 +12,12 @@ img{display:block;width:100%;height:auto;border-radius:16px}
 h1{font:400 clamp(28px,4.4vw,56px)/1 'Lilita One',sans-serif;margin:12px 0 0}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 nav a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:104px;padding:14px 16px;border-radius:16px;color:#fff;text-decoration:none;font-size:15px}
+nav a:last-child:nth-child(odd){grid-column:1/-1}
 nav b{font:400 clamp(21px,2.4vw,34px)/1.05 'Lilita One',sans-serif}
 a:focus-visible{outline:4px solid #1c1206;outline-offset:3px}
 .host{display:inline-block;color:#1c1206;padding:12px 0;text-underline-offset:3px}
 @media(orientation:landscape){body{grid-template-columns:1.05fr 1fr;align-items:center;gap:24px}}
-@media(max-height:420px){h1{font-size:30px;margin-top:8px}.host{padding:8px 0}}
+@media(max-height:420px){nav{gap:8px}nav a{min-height:88px;padding:10px 14px}h1{font-size:30px;margin-top:8px}.host{padding:8px 0}}
 </style></head><body>
 <header><img src="idle.jpg" alt="Ha? Hatdog! party banner" width="1600" height="667"><h1>Pinoy Party Games</h1><a class="host" href="answers/">Host answers (not on the TV phone)</a></header>
 <nav aria-label="Games">
@@ -24,5 +25,6 @@ a:focus-visible{outline:4px solid #1c1206;outline-offset:3px}
 <a href="teleserye/" style="background:#00525c"><b>Teleserye</b>Finish the famous line</a>
 <a href="anime/" style="background:#2a1a8a"><b>Anime</b>Guess the opening song</a>
 <a href="superhero/" style="background:#8f2f00"><b>Superhero</b>Guess the hidden face</a>
+<a href="logo/" style="background:#3b4048"><b>Logo</b>Guess the hidden brand</a>
 </nav>
 </body></html>

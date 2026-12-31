@@ -25,7 +25,8 @@ const G=[
  ['Commercial','commercial/clips.js','CLIPS',c=>[c.brand,c.note],1],
  ['Teleserye','teleserye/lines.js','LINES',c=>[c.a,`${c.line.replace('___','…')} ${c.who}, ${c.show}`],2],
  ['Anime','anime/clips.js','CLIPS',c=>[c.brand,c.note],1],
- ['Superhero','superhero/heroes.js','HEROES',c=>[c.name,c.note],1]];
+ ['Superhero','superhero/heroes.js','HEROES',c=>[c.name,c.note],1],
+ ['Logo','logo/logos.js','LOGOS',c=>[c.name,c.kind],1]];
 const el=(t,x,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p?.append(e);return e};
 document.getElementById('show').onclick=async()=>{
   const box=document.getElementById('list');document.getElementById('gate').hidden=true;box.hidden=false;box.textContent='Loading…';

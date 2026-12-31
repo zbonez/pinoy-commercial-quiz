@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hulaan ang Logo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap');
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#3b4048;color:#fff;font:700 18px/1.35 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;color-scheme:only light}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:8px 20px}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px}
+h1{font:400 clamp(26px,3vw,42px)/1.05 'Lilita One',sans-serif;margin:0}
+#count{font-size:20px}
+main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:0 32px 20px;align-items:center;width:100%;max-width:1500px;margin:auto}
+.tv{background:#15181c;border-radius:32px;padding:20px 20px 30px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111}
+#player,.screen iframe{position:absolute;inset:0;width:100%;height:100%}
+#card{position:absolute;inset:0;display:grid;place-items:center;background:#f9b50b url(../idle.jpg) center/contain no-repeat;place-items:end center;padding-bottom:3%}
+#card p:empty{display:none}
+#card p{margin:0;background:#111;padding:14px 28px;border-radius:12px;font:400 clamp(22px,2.6vw,38px)/1.1 'Lilita One',sans-serif;text-align:center;max-width:85%}
+#card p{font-size:clamp(16px,1.5vw,24px);padding:8px 18px}
+#bars{height:12px;margin-top:14px;background:#4a515b;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:#ffd21f}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.ctl button{background:#fff;color:#15181c}
+#piece{background:#ffd21f}
+#choices{display:grid;gap:14px}
+#choices button{display:flex;align-items:center;gap:18px;text-align:left;font-size:clamp(20px,2vw,30px);font-weight:900;min-height:74px;color:#fff}
+#choices b{font:400 32px 'Lilita One',sans-serif}
+#choices button:nth-child(1){background:#1541a8}#choices button:nth-child(2){background:#a01540}
+#choices button:nth-child(3){background:#0b6b2e}#choices button:nth-child(4){background:#6a1b86}
+#choices .no{opacity:.3}#choices button.yes{background:#ffd21f;color:#15181c}
+#ask{font:400 clamp(24px,2.6vw,38px)/1.1 'Lilita One',sans-serif;margin:0}
+.q{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#ask{flex:1}#toggle{flex:none;background:#fff;color:#15181c}
+#msg{min-height:1.4em;margin:12px 0 0}
+footer{background:#15181c;padding:14px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.team{display:flex;align-items:center;gap:8px}
+.team input{flex:1;background:none;border:0;border-bottom:2px solid #a9b1bc;color:#fff;min-height:44px;font-size:18px;width:100%}
+.team output{font:400 34px 'Lilita One',sans-serif;color:#ffd21f;min-width:1.2em;text-align:right}
+.team button{padding:0;width:44px;min-height:44px;background:#4a515b;color:#fff;font-size:22px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:0 16px 16px}header{padding:14px 16px}footer{grid-template-columns:1fr 1fr;padding:12px 16px}}
+@media(max-height:560px) and (orientation:landscape){
+body{min-height:100dvh;font-size:15px}header{padding:3px 16px}h1{font-size:22px}#count{font-size:15px}
+main{grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 6px}
+.tv{border-radius:16px;padding:8px}.screen{border-radius:10px;aspect-ratio:auto;height:max(110px,calc(100dvh - 210px))}#bars{height:6px;margin-top:6px}
+#card{background-size:cover;padding-bottom:4px}#card p{font-size:14px;padding:3px 12px}
+.ctl{gap:6px;margin-top:8px;flex-wrap:nowrap}.ctl button{padding:4px 6px;min-height:44px;font-size:13px;line-height:1.1;flex:1;border-radius:10px}
+#ask{font-size:20px}.q{margin-bottom:6px;gap:8px}#toggle{min-height:44px;font-size:13px;padding:4px 12px;border-radius:10px}#choices{gap:5px}#choices button{min-height:44px;font-size:17px;padding:4px 14px;border-radius:10px}#choices b{font-size:20px}#msg{margin:4px 0 0;font-size:14px}
+footer{grid-template-columns:repeat(4,1fr);padding:5px 16px;gap:10px}.team{gap:4px}.team input{font-size:16px}.team output{font-size:22px}.team button{width:44px;flex:none}
+}
+body{--f:76px}
+@media(max-height:560px){body{--f:54px}}
+.big:not(.done) #ask{display:none}
+@media(orientation:landscape){
+.big header{position:absolute;top:6px;right:16px;padding:0}.big h1{display:none}.big #count{font-size:15px}
+.big main{--w:min(calc((100dvh - var(--f) - 12px)*16/9),calc(100vw - 210px));max-width:none;flex:none;height:calc(100dvh - var(--f));grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 12px;padding:6px 12px 6px 6px;align-items:start}
+.big main>section:first-child{display:contents}
+.big .tv{grid-area:1/1/3/2;align-self:center;position:relative;padding:0;background:none}
+.big .screen{height:auto;aspect-ratio:16/9;border-radius:10px}
+.big #bars{position:absolute;left:0;right:0;bottom:0;margin:0;height:6px;border-radius:0 0 10px 10px}.big.done #bars{display:none}
+.big .ctl{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:24px 0 0}
+.big main>section:last-child{grid-area:2/2}
+.big .q{flex-direction:column-reverse;align-items:stretch;gap:8px;margin:0}.big #toggle{background:#ffd21f}
+.big #ask{font-size:clamp(20px,2.4vw,40px)}
+.big #card,.big #card.pic{background-size:contain;padding-bottom:12px}
+}
+@media(orientation:landscape) and (max-height:340px){.big .ctl{grid-template-columns:repeat(3,1fr)}.big .q{gap:4px}.big #ask{font-size:19px}.big #msg{margin:2px 0 0;font-size:13px}}
+
+#frame{position:absolute;inset:0;margin:auto;background:#fff center no-repeat}
+#tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+#tiles button{border-radius:0;padding:0;min-height:0;background:#ffb300;color:#3b4048;font:400 clamp(22px,4vw,60px)/1 'Lilita One',sans-serif;box-shadow:inset 0 0 0 1px #3b4048;transition:opacity .35s,transform .35s}
+#tiles button:nth-child(8n+2),#tiles button:nth-child(8n+4),#tiles button:nth-child(8n+5),#tiles button:nth-child(8n+7){background:#ff8a00}
+#tiles .open{opacity:0;transform:scale(.6);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#tiles button{transition:none}}
+nav{display:flex;align-items:center;gap:8px}#home{color:#fff;font-size:15px;padding:8px 12px;text-underline-offset:3px}
+@media(max-height:560px) and (orientation:landscape){#home{margin:-6px 0}}
+@media(orientation:landscape){.big header{top:0;right:12px}.big #home{margin:0;padding:5px 12px}.big .ctl{margin-top:28px}}
+@media(max-height:340px) and (orientation:landscape){body:not(.big) #home{padding:0 12px;margin:0}}
+</style></head><body>
+<header><h1>Hulaan ang Logo!</h1><nav><a id="home" href="../">All games</a><span id="count"></span></nav></header>
+<main>
+<section><div class="tv"><div class="screen"><div id="frame"><div id="tiles"></div></div><div id="card" hidden><p id="cardtext"></p></div></div><div id="bars"><div id="bar"></div></div></div>
+<div class="ctl"><button id="piece">Reveal a piece</button><button id="reveal">Reveal answer</button><button id="next">Next</button><button id="full">Full screen</button><button id="reset">New game</button></div></section>
+<section><div class="q"><p id="ask"></p><button id="toggle">Hide choices</button></div><div id="choices"></div><p id="msg" role="status"></p></section>
+</main>
+<footer id="teams"></footer>
+<script src="logos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='pinoy-logo-1',N=12;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Random order, with empty pieces last so a tap always shows something.
+const order=i=>{const b=LOGOS[i].blank,all=[...Array(N).keys()];return [...shuffle(all.filter(k=>!b.includes(k))),...shuffle([...b])]};
+const fresh=()=>({i:0,done:false,order:order(0),open:1,teams:[1,2,3,4].map(n=>({n:'Team '+n,s:0}))});
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!st||!st.teams||!st.order||!(st.i<LOGOS.length))st=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const url=h=>h.img;
+// Fixed order per question, so a reload never moves the answers.
+const options=()=>{const h=LOGOS[st.i],o=[...h.wrong];o.splice((st.i*3+1)%4,0,h.name);return o};
+function teams(){
+  $('teams').innerHTML=st.teams.map((t,k)=>`<div class="team"><input id="t${k}" aria-label="Team ${k+1} name" maxlength="18"><button data-k="${k}" data-d="-1" aria-label="Take a point">−</button><output>${t.s}</output><button data-k="${k}" data-d="1" aria-label="Give a point">+</button></div>`).join('');
+  st.teams.forEach((t,k)=>$('t'+k).value=t.n);
+}
+function choices(){$('choices').hidden=!!st.hide;document.body.classList.toggle('big',!!st.hide);$('toggle').textContent=st.hide?'Show choices':'Hide choices'}
+function tiles(){
+  const on=new Set(st.done?st.order:st.order.slice(0,st.open));
+  [...$('tiles').children].forEach((b,k)=>{b.classList.toggle('open',on.has(k));b.disabled=on.has(k)});
+  $('bar').style.width=(st.done?N:st.open)/N*100+'%';$('piece').disabled=st.done||st.open>=N;
+  if(!st.done)$('msg').textContent=`${LOGOS[st.i].kind}. ${st.open} of ${N} pieces open`;
+}
+function fit(){ // largest frame of this logo's shape that fits the screen
+  const f=$('frame'),p=f.parentElement,r=LOGOS[st.i].ratio,w=Math.min(p.clientWidth,p.clientHeight*r);f.style.width=w+'px';f.style.height=w/r+'px';
+}
+new ResizeObserver(fit).observe($('frame').parentElement);
+function build(){ // new hero: covers go on before the picture changes, so nothing flashes
+  const h=LOGOS[st.i],f=$('frame');
+  $('tiles').innerHTML=Array(N).fill('<button aria-label="Open this piece">?</button>').join('');
+  f.style.backgroundImage=`url("${url(h)}")`;f.style.backgroundSize=`${h.size[0]}% ${h.size[1]}%`;fit();
+  const im=new Image();im.onerror=()=>{if(LOGOS[st.i]===h)$('msg').textContent='The picture did not load. Check the internet, or press Next.'};im.src=url(h);
+  if(LOGOS[st.i+1])new Image().src=url(LOGOS[st.i+1]);
+}
+function draw(){
+  const h=LOGOS[st.i];choices();document.body.classList.toggle('done',st.done);
+  $('card').hidden=true;$('count').textContent=`${st.i+1} of ${LOGOS.length}`;
+  $('ask').textContent=st.done?`${h.name}!`:'Anong brand ito?';
+  if(st.done)$('msg').textContent=h.kind;
+  $('choices').innerHTML=options().map((o,k)=>`<button class="${st.done?(o===h.name?'yes':'no'):''}"><b>${'ABCD'[k]}</b>${o}</button>`).join('');
+  $('reveal').disabled=st.done;$('next').textContent=st.i===LOGOS.length-1?'Final score':'Next';tiles();
+}
+$('piece').onclick=()=>{if(st.done||st.open>=N)return;st.open++;save();tiles()};
+$('tiles').onclick=e=>{const k=[...$('tiles').children].indexOf(e.target.closest('button'));if(k<0||st.done)return;
+  const at=st.order.indexOf(k);if(at<st.open)return;st.order.splice(at,1);st.order.splice(st.open,0,k);st.open++;save();tiles()};
+$('toggle').onclick=()=>{st.hide=!st.hide;save();choices();if(st.hide&&!document.fullscreenElement)goFull()};
+$('reveal').onclick=()=>{st.done=true;save();draw()};
+$('next').onclick=()=>{
+  if(st.i<LOGOS.length-1){st.i++;st.done=false;st.order=order(st.i);st.open=1;save();build();draw();return}
+  const top=Math.max(...st.teams.map(t=>t.s));
+  $('card').hidden=false;$('ask').textContent='Panalo!';$('msg').textContent='';
+  $('cardtext').textContent=st.teams.filter(t=>t.s===top).map(t=>t.n).join(' at ')+` (${top})`};
+let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>4000){sure=Date.now();e.target.textContent='Tap again to clear scores';setTimeout(()=>e.target.textContent='New game',4000);return}
+  sure=0;e.target.textContent='New game';st={...fresh(),hide:st.hide};save();teams();build();draw()};
+$('teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=st.teams[b.dataset.k];t.s=Math.max(0,t.s+ +b.dataset.d);save();teams()};
+$('teams').oninput=e=>{st.teams[e.target.id.slice(1)].n=e.target.value;save()};
+const wake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
+document.addEventListener('click',wake,{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+const goFull=()=>document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFull()};
+teams();build();draw();
+}
+</script></body></html>
