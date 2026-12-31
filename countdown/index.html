@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New Year Countdown</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap');
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#f9b50b}
+body{margin:0;height:100dvh;overflow:hidden;background:#f9b50b;color:#1c1206;font:700 16px/1.2 Nunito,system-ui,sans-serif;color-scheme:only light;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5dvh;padding:10px 16px}
+img{flex:0 1 auto;min-height:0;max-width:100%;max-height:56dvh;width:auto;height:auto;border-radius:16px;object-fit:contain}
+#big{font:400 min(26dvh,17vw)/1 'Lilita One',sans-serif;font-variant-numeric:tabular-nums;margin:0;text-align:center;white-space:nowrap}
+#label{margin:0;font-size:max(16px,3.4dvh)}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ctl a,.ctl button{font:inherit;color:#fff;background:#1c1206;border:0;border-radius:12px;min-height:44px;padding:10px 16px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:4px solid #c8102e;outline-offset:2px}
+.last{background:#c8102e;color:#fff}.last img,.last .ctl{display:none}.last #big{font-size:min(74dvh,70vw)}
+.new #big{font-size:min(17dvh,11.5vw);color:#c8102e}
+:fullscreen .ctl{display:none}:fullscreen img{max-height:62dvh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style></head><body>
+<img src="../idle.jpg" alt="Ha? Hatdog! party banner" width="1600" height="667">
+<p id="big" role="timer"></p><p id="label"></p>
+<div class="ctl"><a href="../">All games</a><button id="full">Full screen</button><button id="test">Test the last 10 seconds</button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body;
+const now=new Date(),jan1=now.getMonth()===0&&now.getDate()===1;
+const real=new Date(now.getFullYear()+(jan1?0:1),0,1);
+let target=+real,testing=false,party=false,last='';
+function tick(){
+  const left=Math.ceil((target-Date.now())/1000);
+  if(testing&&left<-12){testing=party=false;target=+real;return tick()}
+  const mode=left<=0?'new':left<=10?'last':'';
+  if(B.className!==mode)B.className=mode;
+  let t,l='';
+  if(left<=0){t='Happy New Year!';l=testing?'This was a test':'Hello '+real.getFullYear()+'!'}
+  else if(left<=10)t=String(left);
+  else{const p=n=>String(n).padStart(2,'0'),h=Math.floor(left/3600);t=`${h}:${p(Math.floor(left/60)%60)}:${p(left%60)}`;l='until '+real.getFullYear()}
+  if(t+l!==last){last=t+l;$('big').textContent=t;$('label').textContent=l}
+  if(left<=0&&!party){party=true;fire()}
+}
+function fire(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('fx'),x=c.getContext('2d'),col=['#c8102e','#fff','#0b57c2','#0b7a35','#ff6a00'];
+  c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*3,s:6+Math.random()*8,a:Math.random()*6,c:col[Math.floor(Math.random()*5)]}));
+  const end=Date.now()+(testing?11000:120000);
+  (function step(){
+    x.clearRect(0,0,c.width,c.height);if(Date.now()>end||!party)return;
+    for(const p of P){p.y+=p.v;p.a+=.08;if(p.y>c.height+20){p.y=-20;p.x=Math.random()*c.width}
+      x.save();x.translate(p.x+Math.sin(p.a)*12,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+    requestAnimationFrame(step);
+  })();
+}
+$('test').onclick=()=>{testing=true;party=false;target=Date.now()+10000;tick()};
+$('full').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}};
+let lock;const wake=async()=>{try{if(document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch{}};
+document.addEventListener('visibilitychange',wake);document.addEventListener('click',wake);wake();
+tick();setInterval(tick,100);
+}
+</script></body></html>

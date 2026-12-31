@@ -108,11 +108,13 @@ function teams(){
   st.teams.forEach((t,k)=>$('t'+k).value=t.n);
 }
 function choices(){$('choices').hidden=!!st.hide;document.body.classList.toggle('big',!!st.hide);$('toggle').textContent=st.hide?'Show choices':'Hide choices'}
+// Fewer pieces open, more points. The host gives them with the + button.
+const worth=()=>st.open<=4?'3 points':st.open<=8?'2 points':'1 point';
 function tiles(){
   const on=new Set(st.done?st.order:st.order.slice(0,st.open));
   [...$('tiles').children].forEach((b,k)=>{b.classList.toggle('open',on.has(k));b.disabled=on.has(k)});
   $('bar').style.width=(st.done?N:st.open)/N*100+'%';$('piece').disabled=st.done||st.open>=N;
-  if(!st.done)$('msg').textContent=`${LOGOS[st.i].kind}. ${st.open} of ${N} pieces open`;
+  if(!st.done)$('msg').textContent=`${LOGOS[st.i].kind}. ${st.open} of ${N} pieces open. Worth ${worth()}`;
 }
 function fit(){ // largest frame of this logo's shape that fits the screen
   const f=$('frame'),p=f.parentElement,r=LOGOS[st.i].ratio,w=Math.min(p.clientWidth,p.clientHeight*r);f.style.width=w+'px';f.style.height=w/r+'px';
