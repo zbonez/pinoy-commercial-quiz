@@ -77,8 +77,12 @@ body{--f:76px}
 #tiles button:nth-child(8n+2),#tiles button:nth-child(8n+4),#tiles button:nth-child(8n+5),#tiles button:nth-child(8n+7){background:#ff8a00}
 #tiles .open{opacity:0;transform:scale(.6);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#tiles button{transition:none}}
+nav{display:flex;align-items:center;gap:8px}#home{color:#fff;font-size:15px;padding:8px 12px;text-underline-offset:3px}
+@media(max-height:560px) and (orientation:landscape){#home{margin:-6px 0}}
+@media(orientation:landscape){.big header{top:0;right:12px}.big #home{margin:0;padding:5px 12px}.big .ctl{margin-top:28px}}
+@media(max-height:340px) and (orientation:landscape){body:not(.big) #home{padding:0 12px;margin:0}}
 </style></head><body>
-<header><h1>Hulaan ang Superhero!</h1><span id="count"></span></header>
+<header><h1>Hulaan ang Superhero!</h1><nav><a id="home" href="../">All games</a><span id="count"></span></nav></header>
 <main>
 <section><div class="tv"><div class="screen"><div id="frame"><div id="tiles"></div></div><div id="card" hidden><p id="cardtext"></p></div></div><div id="bars"><div id="bar"></div></div></div>
 <div class="ctl"><button id="piece">Reveal a piece</button><button id="reveal">Reveal answer</button><button id="next">Next</button><button id="full">Full screen</button><button id="reset">New game</button></div></section>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Host answers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap');
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0 auto;max-width:760px;padding:16px;background:#1c1206;color:#fff;font:700 17px/1.35 Nunito,system-ui,sans-serif;color-scheme:only dark}
+html{background:#1c1206}
+h1,h2{font-family:'Lilita One',sans-serif;font-weight:400;line-height:1.1}h1{font-size:32px;margin:8px 0}h2{font-size:26px;margin:0;padding:20px 0 8px;scroll-margin-top:64px}
+a{color:#ffd21f}button{font:inherit;min-height:56px;padding:10px 24px;border:0;border-radius:14px;background:#ffd21f;color:#1c1206;cursor:pointer}
+nav{position:sticky;top:0;background:#1c1206;display:flex;flex-wrap:wrap;gap:4px 16px;padding:6px 0}nav a{padding:10px 0}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:2em 1.6em 1fr;gap:8px;padding:10px 0;border-top:1px solid #4a3a26}
+li b{color:#ffd21f;font-weight:900}li small{display:block;font-size:15px;color:#d9c9b0}
+</style></head><body>
+<a href="../">All games</a>
+<h1>Host answers</h1>
+<div id="gate"><p>Open this on a phone that is not showing on the TV. Everyone will see it if you are casting.</p><button id="show">Show the answers</button></div>
+<div id="list" hidden></div>
+<script>
+{
+// Reads each game's own list, so the answers always match the games.
+const G=[
+ ['Commercial','commercial/clips.js','CLIPS',c=>[c.brand,c.note],1],
+ ['Teleserye','teleserye/lines.js','LINES',c=>[c.a,`${c.line.replace('___','…')} ${c.who}, ${c.show}`],2],
+ ['Anime','anime/clips.js','CLIPS',c=>[c.brand,c.note],1],
+ ['Superhero','superhero/heroes.js','HEROES',c=>[c.name,c.note],1]];
+const el=(t,x,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p?.append(e);return e};
+document.getElementById('show').onclick=async()=>{
+  const box=document.getElementById('list');document.getElementById('gate').hidden=true;box.hidden=false;box.textContent='Loading…';
+  try{
+    const data=await Promise.all(G.map(async g=>{const r=await fetch('../'+g[1]);if(!r.ok)throw 0;return new Function(await r.text()+';return '+g[2])()}));
+    box.textContent='';const nav=el('nav',null,box);
+    G.forEach(([name,,,row,shift],k)=>{
+      const a=el('a',name,nav);a.href='#'+name.toLowerCase();
+      const h=el('h2',name,box);h.id=name.toLowerCase();const ol=el('ol',null,box);
+      data[k].forEach((c,i)=>{const [ans,note]=row(c),li=el('li',null,ol);el('span',i+1,li);el('b','ABCD'[(i*3+shift)%4],li);const d=el('span',ans,li);el('small',note,d)})});
+  }catch{box.textContent='The answers did not load. Check the internet and open this page again.'}
+};
+}
+</script></body></html>
