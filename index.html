@@ -38,7 +38,6 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:0 32px
 #ask{font:400 clamp(24px,2.6vw,38px)/1.1 'Lilita One',sans-serif;margin:0}
 .q{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 #ask{flex:1}#toggle{flex:none;background:#fff;color:#2b1712}
-.solo .q{flex-direction:column;align-items:flex-start;gap:24px}.solo #ask{font-size:clamp(34px,4.6vw,72px)}
 #msg{min-height:1.4em;margin:12px 0 0}
 footer{background:#2b1712;padding:14px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .team{display:flex;align-items:center;gap:8px}
@@ -52,9 +51,26 @@ main{grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 6px}
 .tv{border-radius:16px;padding:8px}.screen{border-radius:10px;aspect-ratio:auto;height:max(110px,calc(100dvh - 210px))}#bars{height:6px;margin-top:6px}
 #card{background-size:cover;padding-bottom:4px}#card p{font-size:14px;padding:3px 12px}
 .ctl{gap:6px;margin-top:8px;flex-wrap:nowrap}.ctl button{padding:4px 6px;min-height:44px;font-size:13px;line-height:1.1;flex:1;border-radius:10px}
-#ask{font-size:20px}.q{margin-bottom:6px;gap:8px}.solo .q{gap:12px}.solo #ask{font-size:38px}#toggle{min-height:44px;font-size:13px;padding:4px 12px;border-radius:10px}#choices{gap:5px}#choices button{min-height:44px;font-size:17px;padding:4px 14px;border-radius:10px}#choices b{font-size:20px}#msg{margin:4px 0 0;font-size:14px}
+#ask{font-size:20px}.q{margin-bottom:6px;gap:8px}#toggle{min-height:44px;font-size:13px;padding:4px 12px;border-radius:10px}#choices{gap:5px}#choices button{min-height:44px;font-size:17px;padding:4px 14px;border-radius:10px}#choices b{font-size:20px}#msg{margin:4px 0 0;font-size:14px}
 footer{grid-template-columns:repeat(4,1fr);padding:5px 16px;gap:10px}.team{gap:4px}.team input{font-size:16px}.team output{font-size:22px}.team button{width:44px;flex:none}
 }
+body{--f:76px}
+@media(max-height:560px){body{--f:54px}}
+.big:not(.done) #ask{display:none}
+@media(orientation:landscape){
+.big header{position:absolute;top:6px;right:16px;padding:0}.big h1{display:none}.big #count{font-size:15px}
+.big main{--w:min(calc((100dvh - var(--f) - 12px)*16/9),calc(100vw - 210px));max-width:none;flex:none;height:calc(100dvh - var(--f));grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 12px;padding:6px 12px 6px 6px;align-items:start}
+.big main>section:first-child{display:contents}
+.big .tv{grid-area:1/1/3/2;align-self:center;position:relative;padding:0;background:none}
+.big .screen{height:auto;aspect-ratio:16/9;border-radius:10px}
+.big #bars{position:absolute;left:0;right:0;bottom:0;margin:0;height:6px;border-radius:0 0 10px 10px}.big.done #bars{display:none}
+.big .ctl{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:24px 0 0}
+.big main>section:last-child{grid-area:2/2}
+.big .q{flex-direction:column-reverse;align-items:stretch;gap:8px;margin:0}.big #toggle{background:#ffd21f}
+.big #ask{font-size:clamp(20px,2.4vw,40px)}
+.big #card,.big #card.pic{background-size:contain;padding-bottom:12px}
+}
+@media(orientation:landscape) and (max-height:340px){.big .ctl{grid-template-columns:repeat(3,1fr)}.big .q{gap:4px}.big #ask{font-size:19px}.big #msg{margin:2px 0 0;font-size:13px}}
 </style></head><body>
 <header><h1>Hulaan ang Commercial!</h1><span id="count"></span></header>
 <main>
@@ -79,12 +95,12 @@ function teams(){
   $('teams').innerHTML=st.teams.map((t,k)=>`<div class="team"><input id="t${k}" aria-label="Team ${k+1} name" maxlength="18"><button data-k="${k}" data-d="-1" aria-label="Take a point">−</button><output>${t.s}</output><button data-k="${k}" data-d="1" aria-label="Give a point">+</button></div>`).join('');
   st.teams.forEach((t,k)=>$('t'+k).value=t.n);
 }
-function choices(){$('choices').hidden=!!st.hide;$('choices').parentElement.classList.toggle('solo',!!st.hide);$('toggle').textContent=st.hide?'Show choices':'Hide choices'}
+function choices(){$('choices').hidden=!!st.hide;document.body.classList.toggle('big',!!st.hide);$('toggle').textContent=st.hide?'Show choices':'Hide choices'}
 function draw(){
   const c=CLIPS[st.i];
   $('count').textContent=`${st.i+1} of ${CLIPS.length}`;
   $('choices').innerHTML=options().map((o,k)=>`<button data-o="${o}" class="${st.done?(o===c.brand?'yes':'no'):''}"><b>${'ABCD'[k]}</b>${o}</button>`).join('');
-  choices();
+  choices();document.body.classList.toggle('done',st.done);
   $('card').hidden=st.done;say('Pindutin ang Play sound');
   $('ask').textContent=st.done?`${c.brand}!`:'Anong commercial ito?';
   $('msg').textContent=st.done?c.note:'';
@@ -113,7 +129,7 @@ setInterval(()=>{if(!armed||!stopAt||player.getPlayerState()!==1)return;
   if(t>=stopAt){player.pauseVideo();armed=false;say('Ano ang sagot?')}},100);
 $('play').onclick=()=>{if(st.done){st.done=false;draw()}play(CLIPS[st.i].first||FIRST)};
 $('more').onclick=()=>{if(st.done){st.done=false;draw()}play(LONGER)};
-$('toggle').onclick=()=>{st.hide=!st.hide;save();choices()};
+$('toggle').onclick=()=>{st.hide=!st.hide;save();choices();if(st.hide&&!document.fullscreenElement)goFull()};
 $('reveal').onclick=reveal;$('next').onclick=next;
 let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>4000){sure=Date.now();e.target.textContent='Tap again to clear scores';setTimeout(()=>e.target.textContent='New game',4000);return}
   sure=0;e.target.textContent='New game';if(ready)player.stopVideo();armed=false;st={...fresh(),hide:st.hide};save();teams();draw()};
@@ -121,7 +137,8 @@ $('teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=s
 $('teams').oninput=e=>{st.teams[e.target.id.slice(1)].n=e.target.value;save()};
 const wake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
 document.addEventListener('click',wake,{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
-$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
+const goFull=()=>document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFull()};
 teams();draw();
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>$('msg').textContent='No internet: the sounds need YouTube.';document.head.append(s);
 }
